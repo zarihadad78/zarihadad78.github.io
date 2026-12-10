@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zahra Hadad — Computer Engineering Student. Personal portfolio and resume.">
+  <meta name="theme-color" content="#6f52a5">
+  <title>Zahra Hadad | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #7658aa;
+      --purple-dark: #4c3679;
+      --lavender: #eee8f8;
+      --lavender-2: #f7f4fb;
+      --ink: #29243a;
+      --muted: #716b7d;
+      --line: #e8e1f0;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(62, 42, 94, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: #f7f5fa; color: var(--ink);
+      font-family: "DM Sans", "Vazirmatn", sans-serif; line-height: 1.65;
+    }
+    body[dir="rtl"] { font-family: "Vazirmatn", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1120px, calc(100% - 34px)); margin: 34px auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; margin-bottom: 18px; padding: 12px 4px;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; color: var(--purple-dark); }
+    .brand span { color: var(--purple); }
+    .languages { display: flex; gap: 7px; padding: 5px; background: white; border: 1px solid var(--line); border-radius: 999px; }
+    .languages button {
+      border: 0; background: transparent; color: var(--muted); padding: 8px 13px;
+      border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .languages button.active { background: var(--purple); color: white; }
+    .layout {
+      display: grid; grid-template-columns: 310px minmax(0, 1fr);
+      background: white; border: 1px solid var(--line); border-radius: 26px;
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    aside { background: var(--lavender); padding: 34px 27px; }
+    .profile { text-align: center; margin-bottom: 28px; }
+    .profile img {
+      width: 154px; height: 154px; object-fit: cover; object-position: center 28%;
+      border-radius: 50%; border: 5px solid white; outline: 2px solid var(--purple);
+      box-shadow: 0 8px 24px rgba(56, 38, 82, .13);
+    }
+    .profile h1 { margin: 18px 0 2px; color: var(--purple-dark); font-size: 27px; line-height: 1.25; }
+    .profile p { margin: 0; color: var(--muted); font-size: 14px; }
+    .side-section { margin-top: 25px; }
+    .side-title {
+      margin: 0 0 13px; padding: 8px 12px; background: white; color: var(--purple-dark);
+      font-size: 13px; font-weight: 800; letter-spacing: .6px; border-radius: 7px;
+    }
+    .contact-item { margin: 12px 0; overflow-wrap: anywhere; }
+    .contact-item strong { display: block; font-size: 12px; color: var(--purple-dark); }
+    .contact-item a { color: #5d4a7c; font-size: 12px; }
+    .contact-item a:hover { text-decoration: underline; }
+    .skill-list { margin: 0; padding-inline-start: 18px; color: #514765; font-size: 13px; }
+    .skill-list li { margin: 8px 0; }
+    main { padding: 42px 45px 48px; }
+    .hero {
+      background: var(--lavender-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 25px 28px; margin-bottom: 30px;
+    }
+    .eyebrow { color: var(--purple); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero h2 { font-size: clamp(23px, 4vw, 34px); line-height: 1.25; margin: 7px 0; color: var(--purple-dark); }
+    .hero p { margin: 0; color: var(--muted); }
+    .section { margin-top: 29px; }
+    .section-title {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+      color: var(--purple-dark); font-size: 16px; font-weight: 800;
+    }
+    .section-title::before { content: ""; width: 5px; height: 23px; border-radius: 9px; background: var(--purple); }
+    .entry { margin: 0 0 19px; }
+    .entry h4 { margin: 0 0 3px; font-size: 15px; color: #403354; }
+    .entry p { margin: 2px 0; color: var(--muted); font-size: 13px; }
+    .entry ul { margin: 7px 0 0; padding-inline-start: 20px; color: #5f586b; font-size: 13px; }
+    .entry li { margin: 5px 0; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--lavender-2); border: 1px solid var(--line); color: #5d477e; padding: 6px 11px; border-radius: 999px; font-size: 12px; }
+    .language-row { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); padding: 9px 0; font-size: 13px; }
+    .language-row span:last-child { color: var(--muted); }
+    footer { text-align: center; color: #898294; font-size: 12px; padding: 18px 8px 0; }
+    body[dir="rtl"] .brand { letter-spacing: 0; }
+    body[dir="rtl"] .eyebrow { letter-spacing: 0; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 20px, 560px); margin: 12px auto; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .layout { grid-template-columns: 1fr; border-radius: 18px; }
+      aside { padding: 27px 23px; }
+      main { padding: 27px 23px 34px; }
+      .profile img { width: 138px; height: 138px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">ZAHRA<span>.</span>HADAD</div>
+      <nav class="languages" aria-label="Choose language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="fa">فا</button>
+        <button type="button" data-lang="es">ES</button>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside>
+        <div class="profile">
+          <img src="profile.jpg" alt="Portrait of Zahra Hadad">
+          <h1 data-i18n="name">Zahra Hadad</h1>
+          <p data-i18n="role">Computer Engineering Student</p>
+        </div>
+
+        <section class="side-section">
+          <h3 class="side-title" data-i18n="contact">CONTACT</h3>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:hdadz2672@gmail.com">hdadz2672@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>LinkedIn</strong>
+            <a href="https://linkedin.com/in/zahra-hadad-b0266a454" target="_blank" rel="noopener noreferrer">linkedin.com/in/zahra-hadad-b0266a454</a>
+          </div>
+          <div class="contact-item">
+            <strong>GitHub</strong>
+            <a href="https://github.com/zarihadad78" target="_blank" rel="noopener noreferrer">github.com/zarihadad78</a>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h3 class="side-title" data-i18n="software">SOFTWARE SKILLS</h3>
+          <ul class="skill-list">
+            <li data-i18n="word">Microsoft Word (professional)</li>
+            <li data-i18n="excel">Microsoft Excel (professional)</li>
+            <li data-i18n="selftaught">Word and Excel self-taught through online tutorials; no formal certificate</li>
+            <li data-i18n="parsian">Familiar with Parsian software</li>
+            <li data-i18n="systems">Familiar with administrative and electronic systems</li>
+            <li data-i18n="ai">General familiarity with AI tools for image and video work</li>
+            <li data-i18n="inshot">Photo and video editing with InShot</li>
+          </ul>
+        </section>
+
+        <section class="side-section">
+          <h3 class="side-title" data-i18n="programming">PROGRAMMING</h3>
+          <p style="font-size:14px;font-weight:700;color:#4c3679;margin:0">Python · C++ · Java</p>
+          <p data-i18n="basic" style="font-size:12px;color:#716b7d;margin:2px 0">Basic level (university studies)</p>
+        </section>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow" data-i18n="welcome">PERSONAL PORTFOLIO</div>
+          <h2 data-i18n="headline">Computer Engineering Student</h2>
+          <p data-i18n="intro">Interested in programming, digital tools, and continuous learning.</p>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title" data-i18n="education">EDUCATION</h3>
+          <div class="entry">
+            <h4 data-i18n="degree">B.Sc. in Computer Engineering</h4>
+            <p data-i18n="university">Payame Noor University, Shahrekord</p>
+            <p data-i18n="semester">Since 2024 · 5th semester</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title" data-i18n="experience">WORK EXPERIENCE</h3>
+          <div class="entry">
+            <h4 data-i18n="onlineTitle">Internet and Online Services</h4>
+            <ul>
+              <li data-i18n="online1">Online and electronic registrations</li>
+              <li data-i18n="online2">Receiving and following up electronic notices</li>
+              <li data-i18n="online3">Administrative work and online services</li>
+              <li data-i18n="online4">Familiarity with data-entry processes and online systems</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h4 data-i18n="vetTitle">Work at a Veterinary Center</h4>
+            <p data-i18n="twoYears">2 years of experience</p>
+            <ul><li data-i18n="vetDetail">Basic familiarity with animal vaccines</li></ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title" data-i18n="languages">LANGUAGES</h3>
+          <div class="language-row"><strong data-i18n="persian">Persian</strong><span data-i18n="native">Native</span></div>
+          <div class="language-row"><strong data-i18n="english">English</strong><span data-i18n="intermediate">Intermediate</span></div>
+          <div class="language-row"><strong data-i18n="spanish">Spanish</strong><span data-i18n="learning">Interested in learning</span></div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title" data-i18n="interests">INTERESTS</h3>
+          <div class="tag-row">
+            <span class="tag" data-i18n="interest1">Artificial intelligence and new AI tools</span>
+            <span class="tag" data-i18n="interest2">Learning new skills and personal development</span>
+            <span class="tag" data-i18n="interest3">Photo and video editing</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>© <span id="year"></span> Zahra Hadad</footer>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        name:"Zahra Hadad", role:"Computer Engineering Student", contact:"CONTACT",
+        software:"SOFTWARE SKILLS", word:"Microsoft Word (professional)", excel:"Microsoft Excel (professional)",
+        selftaught:"Word and Excel self-taught through online tutorials; no formal certificate",
+        parsian:"Familiar with Parsian software", systems:"Familiar with administrative and electronic systems",
+        ai:"General familiarity with AI tools for image and video work", inshot:"Photo and video editing with InShot",
+        programming:"PROGRAMMING", basic:"Basic level (university studies)", welcome:"PERSONAL PORTFOLIO",
+        headline:"Computer Engineering Student", intro:"Interested in programming, digital tools, and continuous learning.",
+        education:"EDUCATION", degree:"B.Sc. in Computer Engineering", university:"Payame Noor University, Shahrekord",
+        semester:"Since 2024 · 5th semester", experience:"WORK EXPERIENCE", onlineTitle:"Internet and Online Services",
+        online1:"Online and electronic registrations", online2:"Receiving and following up electronic notices",
+        online3:"Administrative work and online services", online4:"Familiarity with data-entry processes and online systems",
+        vetTitle:"Work at a Veterinary Center", twoYears:"2 years of experience",
+        vetDetail:"Basic familiarity with animal vaccines", languages:"LANGUAGES", persian:"Persian", native:"Native",
+        english:"English", intermediate:"Intermediate", spanish:"Spanish", learning:"Interested in learning",
+        interests:"INTERESTS", interest1:"Artificial intelligence and new AI tools",
+        interest2:"Learning new skills and personal development", interest3:"Photo and video editing"
+      },
+      fa: {
+        name:"زهرا حداد", role:"دانشجوی مهندسی کامپیوتر", contact:"راه‌های ارتباطی",
+        software:"مهارت‌های نرم‌افزاری", word:"مایکروسافت Word (حرفه‌ای)", excel:"مایکروسافت Excel (حرفه‌ای)",
+        selftaught:"یادگیری خودآموز Word و Excel از طریق آموزش‌های اینترنتی، بدون مدرک رسمی",
+        parsian:"آشنایی با نرم‌افزار پارسیان", systems:"آشنایی با سامانه‌های اداری و الکترونیکی",
+        ai:"آشنایی کلی با ابزارهای هوش مصنوعی برای کارهای تصویری و ویدئویی", inshot:"ویرایش عکس و ویدئو با InShot",
+        programming:"برنامه‌نویسی", basic:"سطح مقدماتی (مطالعات دانشگاهی)", welcome:"وب‌سایت شخصی و رزومه",
+        headline:"دانشجوی مهندسی کامپیوتر", intro:"علاقه‌مند به برنامه‌نویسی، ابزارهای دیجیتال و یادگیری مستمر.",
+        education:"سوابق تحصیلی", degree:"کارشناسی مهندسی کامپیوتر", university:"دانشگاه پیام نور، مرکز شهرکرد",
+        semester:"ورودی ۱۴۰۳ · ترم پنجم", experience:"سوابق شغلی", onlineTitle:"خدمات اینترنتی و آنلاین",
+        online1:"ثبت‌نام‌های اینترنتی و الکترونیکی", online2:"دریافت و پیگیری ابلاغیه‌های الکترونیکی",
+        online3:"امور اداری و خدمات آنلاین", online4:"آشنایی با فرایندهای ثبت اطلاعات و کار با سامانه‌های اینترنتی",
+        vetTitle:"فعالیت در مرکز دامپزشکی", twoYears:"۲ سال سابقه",
+        vetDetail:"آشنایی مقدماتی با واکسن‌های حیوانات", languages:"زبان‌ها", persian:"فارسی", native:"زبان مادری",
+        english:"انگلیسی", intermediate:"متوسط", spanish:"اسپانیایی", learning:"علاقه‌مند به یادگیری",
+        interests:"علایق", interest1:"هوش مصنوعی و یادگیری ابزارهای جدید آن",
+        interest2:"یادگیری مهارت‌های جدید و توسعه فردی", interest3:"ویرایش عکس و ویدئو"
+      },
+      es: {
+        name:"Zahra Hadad", role:"Estudiante de Ingeniería Informática", contact:"CONTACTO",
+        software:"HABILIDADES INFORMÁTICAS", word:"Microsoft Word (nivel profesional)", excel:"Microsoft Excel (nivel profesional)",
+        selftaught:"Word y Excel aprendidos de forma autodidacta mediante tutoriales en línea; sin certificado oficial",
+        parsian:"Familiaridad con el software Parsian", systems:"Familiaridad con sistemas administrativos y electrónicos",
+        ai:"Conocimientos generales de herramientas de IA para trabajos de imagen y vídeo", inshot:"Edición de fotos y vídeos con InShot",
+        programming:"PROGRAMACIÓN", basic:"Nivel básico (estudios universitarios)", welcome:"PORTAFOLIO PERSONAL",
+        headline:"Estudiante de Ingeniería Informática", intro:"Interesada en la programación, las herramientas digitales y el aprendizaje continuo.",
+        education:"FORMACIÓN ACADÉMICA", degree:"Grado en Ingeniería Informática", university:"Universidad Payame Noor, Shahrekord",
+        semester:"Desde 2024 · 5.º semestre", experience:"EXPERIENCIA LABORAL", onlineTitle:"Servicios en línea y trámites",
+        online1:"Registros y trámites en línea y electrónicos", online2:"Recepción y seguimiento de notificaciones electrónicas",
+        online3:"Gestión administrativa y servicios en línea", online4:"Familiaridad con procesos de introducción de datos y sistemas en línea",
+        vetTitle:"Trabajo en un centro veterinario", twoYears:"2 años de experiencia",
+        vetDetail:"Conocimientos básicos sobre vacunas para animales", languages:"IDIOMAS", persian:"Persa", native:"Lengua materna",
+        english:"Inglés", intermediate:"Intermedio", spanish:"Español", learning:"Interés en aprender",
+        interests:"INTERESES", interest1:"Inteligencia artificial y aprendizaje de nuevas herramientas de IA",
+        interest2:"Aprendizaje de nuevas habilidades y desarrollo personal", interest3:"Edición de fotos y vídeos"
+      }
+    };
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.body.dir = lang === "fa" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      document.title = lang === "fa" ? "زهرا حداد | رزومه" : lang === "es" ? "Zahra Hadad | Portafolio" : "Zahra Hadad | Portfolio";
+      try { localStorage.setItem("portfolio-language", lang); } catch (e) {}
+    }
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+    let saved = "en";
+    try { saved = localStorage.getItem("portfolio-language") || "en"; } catch (e) {}
+    setLanguage(saved);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
